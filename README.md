@@ -44,6 +44,25 @@ Arquitectura de 3 servicios desplegada con **Docker Compose**:
 
 ## 🐋 Levantar el proyecto completo
 
+### 1. Configurar variables de entorno (obligatorio)
+
+Los archivos `.env` con credenciales **no se suben al repo** (están en `.gitignore`). Cópialos desde los ejemplos y edita los valores:
+
+```bash
+# Base de datos
+cp microservicios/database/db.env.example microservicios/database/db.env
+# Edita: POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB
+
+# Microservicio Almacén
+cp microservicios/almacen/ms.env.example microservicios/almacen/ms.env
+# Edita: DATABASE_URL (usuario, password, host, base de datos)
+```
+
+> **En Docker Compose** el host de la BD es `database` (nombre del servicio).
+> Ejemplo `ms.env`: `DATABASE_URL=postgresql+psycopg2://mi_user:mi_pass@database:5432/mi_db`
+
+### 2. Levantar la pila
+
 ```bash
 # Desde la raíz del proyecto
 docker compose up --build -d
