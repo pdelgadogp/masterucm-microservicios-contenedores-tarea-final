@@ -7,6 +7,11 @@ env/
 .env
 *.db
 
+# Secrets / env files
+**/db.env
+**/ms.env
+*.env
+
 # Testing
 htmlcov/
 .coverage
