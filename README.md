@@ -55,13 +55,10 @@ cp microservicios/database/db.env.example microservicios/database/db.env
 
 # Microservicio Almacén
 cp microservicios/almacen/ms.env.example microservicios/almacen/ms.env
-# Edita: DATABASE_URL (usuario, password, host, base de datos)
+# Edita: DATABASE_URL (TU_USUARIO, TU_PASSWORD, TU_DATABASE_NAME)
 ```
 
-> **En Docker Compose** el host de la BD es `database` (nombre del servicio).
-> Ejemplo `ms.env`: `DATABASE_URL=postgresql+psycopg2://mi_user:mi_pass@database:5432/mi_db`
-
-### 2. Levantar la pila
+### 2. Levantar el stack
 
 ```bash
 # Desde la raíz del proyecto
